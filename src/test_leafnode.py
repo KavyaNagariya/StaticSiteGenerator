@@ -1,4 +1,5 @@
 import unittest
+from regex import extract_markdown_images 
 from leafnode import LeafNode
 
 class TestTextNode(unittest.TestCase):
@@ -22,3 +23,8 @@ class TestTextNode(unittest.TestCase):
         node = LeafNode("span", None)
         with self.assertRaises(ValueError):
             node.to_html()
+
+    def test_extract_markdown_images(self):
+        matches = extract_markdown_images(
+            "This is text with an ![image](https://i.imgur.com/zjjcJKZ.png)")
+        self.assertListEqual([("image", "https://i.imgur.com/zjjcJKZ.png")], matches)
